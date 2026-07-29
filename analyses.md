@@ -10,7 +10,8 @@
 ## Constats
 
 ### Contexte
-- PIB/habitant modeste (~2 711 $ nominal = 259 521 roupies) mais fort volume de population et de trajets courts, dans un pays où les travaux publics (routes, aéroports) emploient plus de 30 millions de personnes — infrastructure en pleine expansion.
+- PIB/habitant modeste (~2 711 $(USD) nominal soit 259 521 roupies / an), en 2024 avec un taux ~83 INR/USD = 7.43 USD /jour.  
+Mais fort volume de population et de trajets courts, dans un pays où les travaux publics (routes, aéroports) emploient plus de 30 millions de personnes — infrastructure en pleine expansion.
 - Encadrement de l'information limité (159e/180 pour la liberté de la presse), donc les chiffres officiels d'Uber sont une source majeure faute d'enquêtes indépendantes disponibles.
 
 ### Usage en essor mais fragile
