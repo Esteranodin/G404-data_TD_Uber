@@ -10,7 +10,7 @@
 ## Constats
 
 ### Contexte
-- PIB/habitant modeste (~2 711 $ nominal) mais fort volume de population et de trajets courts, dans un pays où les travaux publics (routes, aéroports) emploient plus de 30 millions de personnes — infrastructure en pleine expansion.
+- PIB/habitant modeste (~2 711 $ nominal = 259 521 roupies) mais fort volume de population et de trajets courts, dans un pays où les travaux publics (routes, aéroports) emploient plus de 30 millions de personnes — infrastructure en pleine expansion.
 - Encadrement de l'information limité (159e/180 pour la liberté de la presse), donc les chiffres officiels d'Uber sont une source majeure faute d'enquêtes indépendantes disponibles.
 
 ### Usage en essor mais fragile
@@ -84,3 +84,45 @@ Les trajets avec une durée d'attente (VTAT) élevée auraient des notes clients
 - **Écologique** : avec seulement 170 millions de km sur 9,2 milliards parcourus en véhicules électriques (moins de 2 %), la trajectoire de transition électrique d'Uber en Inde est-elle crédible à moyen terme ?
 
 ---
+
+## Hypothèses testées sur le CSV — résultats  
+
+Six hypothèses ont été testées statistiquement sur les 150 000 réservations Delhi-NCR, pour tenter d'expliquer les 38 % d'échec.
+
+| # | Hypothèse | Résultat | Détail |
+|---|---|---|---|
+| H1 | Le type de véhicule influence le taux d'annulation | ❌ **Réfutée** | Taux d'annulation quasi identique entre tous les véhicules (Auto, Sedan, Bike...), aucune différence notable entre low-cost et premium |
+| H2 | La zone de pickup/drop influence le taux d'échec | ❌ **Réfutée** | Écart-type de 0,89 à 1,32 point autour de la moyenne sur 176 zones ; distribution resserrée, aucune zone ne se détache significativement |
+| H3 | La saisonnalité (jour, heure, fêtes religieuses, mois) influence l'échec | ❌ **Réfutée** | Le **volume** suit bien un cycle horaire marqué (pic à 18h, creux nocturne) confirmant les recherches externes, mais le **taux d'échec** reste stable à ~38 % quels que soient le jour, l'heure, la fête (Durga Puja, Aïd) ou le mois — la plateforme absorbe la demande sans dégradation de fiabilité |
+| H4 | Le mode de paiement influence le taux de trajets incomplets | ❌ **Réfutée** | Écart de seulement 0,23 point entre cash (8,88 %) et les autres modes de paiement (8,65-8,88 %) |
+| H5 | Le temps d'attente (VTAT) influence l'annulation/la satisfaction | ✅ **Confirmée pour l'annulation client** / ❌ réfutée pour la note | VTAT moyen nettement plus élevé pour les annulations client (12,5 min) que pour les trajets complétés (8,5 min) — signal le plus net de toute l'analyse. En revanche, aucune corrélation entre VTAT/CTAT et la note finale des trajets complétés |
+| H6 | La valeur/distance du trajet influence l'annulation chauffeur | ⚠️ **Non testable** | `booking_value` et `ride_distance` ne sont enregistrés qu'une fois le trajet démarré — donc absents au moment où le chauffeur décide d'annuler. Limite structurelle du dataset, pas un résultat |
+
+
+---
+
+<!-- ![alt text](image.png) -->
+
+
+**La part la plus importante de l'échec — l'annulation par le chauffeur (18 % du total, presque la moitié des 38 %) — reste totalement inexpliquée** avec les variables disponibles (véhicule, zone, temps, paiement, attente). Aucune des variables testées n'influence ce comportement de façon significative.
+
+**Un pont direct avec la recherche qualitative** : cette impossibilité de tester H6 fait directement écho au problème qu'**Uber Flex** cherche à résoudre — dans le modèle classique, le chauffeur découvre souvent la course sans connaître le tarif à l'avance, et peut être tenté d'annuler après coup plutôt que de refuser d'emblée en connaissance de cause. Le fait que notre dataset ne capture même pas cette information (valeur du trajet avant acceptation) illustre concrètement le angle mort que ce nouveau produit tente de combler.
+
+La moitié de l'échec c'est l'annulation driver. 
+38% d'échec sans doute structurel (rapport offre/demande de chauffeurs, écobomie du trajet pour le chauffeur).
+
+Hypothèse plausible : un chauffeur annule plus souvent les trajets peu rémunérateurs ou trop courts (pas assez rentables comparé au temps perdu).
+Anass a trouvé aussi qeu les chauffeurs demandent aux clients d'annuler la course pour se faire payer directement et coutourner la commison d'Uber qui est passé de 0 à 35%.
+
+---
+
+Mur méthodologique car on ne peut pas avec ces datas vérifier nos hypothèses car nous avons des données utilisables seulement ou presque quand la course ets achevée.  
+Par exemple il est impossible de vérifier si le conducteur annule une course car il l'a jugé non rentable. On a aucun inf disponible pour savoir quand le conducteur décide d'annuler sa course.
+
+---
+
+## Limites de l'analyse à mentionner
+
+2. **Données manquantes structurelles** : `booking_value`, `ride_distance`, `payment_method`, `customer_rating` ne sont enregistrés qu'à partir du démarrage effectif du trajet — impossible d'analyser les déterminants de l'annulation (client ou chauffeur) sur ces variables économiques.
+3. **Granularité origine-destination** : le croisement pickup×drop_location est inexploitable statistiquement (médiane de 5 réservations par paire sur 30 564 paires uniques, aucune n'atteint 30 observations).
+
