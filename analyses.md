@@ -67,10 +67,12 @@ Certaines zones de prise en charge (Pickup Location) concentreraient disproporti
 Les pics de demande (Durga Puja, décembre, vendredis 18h-19h) coïncideraient avec des taux d'annulation plus élevés, la demande dépassant l'offre de chauffeurs disponibles à ces moments précis.
 
 4. **Le mode de paiement influence le comportement d'annulation.**  
-Le paiement en cash (25 367 cas) serait associé à plus d'annulations par les chauffeurs que les paiements digitaux (UPI, cartes), par crainte d'impayé ou de manque de monnaie.
+Le paiement en cash (25 367 cas) serait associé à plus d'annulations par les chauffeurs que les paiements digitaux (UPI, cartes), par crainte d'impayé ou de manque de monnaie.  
+Intestable car on n'a pas de moyen de paiement quand la course est annulée.  
+*Mais on peut tester est-ce que le mode de paiement influence sur course complète/incomplète*
 
 5. **Satisfaction et fiabilité vont de pair.**  
-Les trajets complétés avec une distance ou une durée d'attente (VTAT) élevée auraient des notes clients plus basses, révélant que la patience du client est le vrai facteur de churn, pas le prix.
+Les trajets avec une durée d'attente (VTAT) élevée auraient des notes clients plus basses. Un VTAT plus long augmente-t-il le risque d'annulation par le client ?
 
 ---
 

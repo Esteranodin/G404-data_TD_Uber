@@ -1,3 +1,5 @@
+Si pas TP groupe, uniformisation des noms de colonnes (reason au même endroit, rating avec un s...)
+
 INDE (2024) :
 PIB nominal par hab = 2 711,412 $
 PIB (PPA) = 11 227,689 $
